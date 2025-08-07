@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from scipy.fft import ifft as scipy_ifft, fft as scipy_fft
+from scipy.fft import ifft as scipy_ifft
 from fourier_transform.fft import ifft, fft
 import unittest
 
@@ -398,4 +398,6 @@ class TestIFFTSpecialSignals(BaseIFFTTest):
         A[n - 1] = 1  # Corresponding negative frequency
 
         result = ifft(A)
-        self.assert_ifft_equals_scipy(A, rtol=self.rtol_relaxed, atol=self.atol_relaxed)
+        self.assert_ifft_equals_scipy(
+            result, rtol=self.rtol_relaxed, atol=self.atol_relaxed
+        )
