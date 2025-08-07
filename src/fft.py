@@ -1,6 +1,6 @@
 import numpy as np
 
-from .fft_utils import _next_power_of_2, _omega
+from .fft_utils import _omega, _validate_and_pad_input
 
 
 def fft(A):
@@ -21,24 +21,7 @@ def fft(A):
     V : array-like output signal, the FFT of A
     """
 
-    # Support python lists and other array-like structures
-    if not isinstance(A, np.ndarray):
-        A = np.array(A)
-
-    if len(A) == 0:
-        raise ValueError("Input signal A cannot be empty.")
-
-    n = len(A)
-    n_padded = _next_power_of_2(n)
-
-    # Pad or truncate the signal as needed
-    if len(A) < n_padded:
-        A_padded = np.zeros(n_padded, dtype=A.dtype)
-        A_padded[: len(A)] = A
-    elif len(A) > n_padded:
-        A_padded = A[:n_padded]
-    else:
-        A_padded = A.copy()
+    A_padded, n, n_padded = _validate_and_pad_input(A)
 
     w = _omega(n_padded)
     result = _fft_impl(A_padded, n_padded, w)
