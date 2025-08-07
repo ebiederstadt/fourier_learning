@@ -6,6 +6,7 @@ readme = "README.md"
 dependencies = [
     "numpy",
     "scipy",
+    "matplotlib",
 ]
 
 [tool.uv]
