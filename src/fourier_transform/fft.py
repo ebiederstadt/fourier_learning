@@ -68,17 +68,35 @@ def _fft_impl(A, n, w):
     return V
 
 
-def ifft():
+def ifft(A):
     """
     Compute the Inverse Fast Fourier Transform (IFFT) of a signal.
+
+    Parameters:
+    A : array-like input signal
+
+    Returns:
+    result : array-like output signal, the IFFT of A
     """
 
-    pass
+    A_padded, n, n_padded = _validate_and_pad_input(A)
+
+    # The IFFT is the same, just need to scale by N and use the complex conjugate of the roots of unity
+    w = _omega(n_padded, inverse=True)
+    result = _fft_impl(A_padded, n_padded, w)
+
+    # Ensure result is complex type for division
+    result = result.astype(complex)
+    result /= n_padded
+
+    # If user specified n and it's different from n_padded, return only n points
+    if n != n_padded:
+        return result[:n]
+
+    return result
 
 
 if __name__ == "__main__":
-    import numpy as np
-
     # Example input signal (non-power of 2 length)
     A = np.array([0, 1, 2, 3, 4])  # Length 5, not a power of 2
     print(f"Original signal: {A}")

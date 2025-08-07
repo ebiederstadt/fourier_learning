@@ -1,8 +1,7 @@
 import pytest
 import numpy as np
 from scipy.fft import fft as scipy_fft
-from src.fft import fft
-import unittest
+from fourier_transform.fft import fft
 
 
 class BaseFFTTest:
