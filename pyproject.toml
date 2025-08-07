@@ -11,4 +11,5 @@ dependencies = [
 [tool.uv]
 dev-dependencies = [
     "pytest",
+    "ipykernel",
 ]
